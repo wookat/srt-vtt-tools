@@ -1,0 +1,37 @@
+{
+  "name": "srt-vtt-tools",
+  "version": "0.1.0",
+  "description": "Tiny zero-dependency TypeScript toolkit + CLI for SRT/WebVTT subtitles: parse, convert, and shift timing",
+  "keywords": ["srt", "vtt", "webvtt", "subtitles", "captions", "convert", "shift", "cli"],
+  "license": "MIT",
+  "author": "ScribeFlow (https://scribe.zalize.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wookat/srt-vtt-tools.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "srt-vtt": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc -p tsconfig.test.json && node --test \"dist-test/test/**/*.test.js\"",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^20.0.0"
+  }
+}
